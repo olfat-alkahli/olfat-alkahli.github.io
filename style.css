@@ -727,3 +727,5 @@ html.theme-anim::view-transition-old(root){animation:none}
   .g-bar{transform:none;transition:none}.cloud li{animation:none}
   .wa-float,.wa-float::before{animation:none}
 }
+.wk-foot-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ftr-links{display:flex;gap:18px;flex-wrap:wrap}
