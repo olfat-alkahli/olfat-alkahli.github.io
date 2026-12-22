@@ -384,13 +384,19 @@
   bars.forEach(function (b) { b.addEventListener('click', function () { showJob(b.dataset.j); }); if (fine) b.addEventListener('mouseenter', function () { showJob(b.dataset.j); }); });
   if (bars.length) showJob(bars[bars.length - 1].dataset.j);
   var jr = $('.journey'), path = jr && $('.j-path', jr), plane = jr && $('.j-plane', jr);
-  if (path && plane && !reduce) {
-    var L = path.getTotalLength(), t0 = null, run = false;
-    (function fly(ts) {
+  if (path && plane) {
+    var L = path.getTotalLength(), t0 = null;
+    var place = function (u) {
+      var a = path.getPointAtLength(u * L), b = path.getPointAtLength(Math.min(L, u * L + 1)), c = path.getPointAtLength(Math.max(0, u * L - 1));
+      var ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+      plane.setAttribute('transform', 'translate(' + a.x + ' ' + a.y + ') rotate(' + (ang + 180) + ')');
+    };
+    place(reduce ? .5 : 0);
+    if (!reduce) (function fly(ts) {
       if (jr.classList.contains('in')) {
-        if (!t0) t0 = ts;
-        var k = ((ts - t0) / 4200) % 1, ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, pt = path.getPointAtLength(ease * L);
-        plane.setAttribute('cx', pt.x); plane.setAttribute('cy', pt.y);
+        if (!t0) t0 = ts + 900;
+        var k = Math.max(0, (ts - t0) / 5200) % 1.25, u = Math.min(1, k), e2 = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        place(e2); plane.style.opacity = k > 1.12 ? 0 : 1;
       }
       requestAnimationFrame(fly);
     })(0);

@@ -729,3 +729,73 @@ html.theme-anim::view-transition-old(root){animation:none}
 }
 .wk-foot-btns{display:flex;gap:10px;flex-wrap:wrap}
 .ftr-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ======================================================================= v5: journey redesign */
+.journey{position:relative;margin:34px 0 10px;height:auto;padding:28px 28px 30px;border-radius:28px;overflow:hidden;
+  background:radial-gradient(700px 260px at 50% 0%,rgba(227,199,126,.16),transparent 70%),linear-gradient(160deg,#1B3F3A,#10291f 70%);box-shadow:0 30px 60px -30px rgba(16,41,36,.6)}
+.j-svg{display:block;width:100%;aspect-ratio:1000/300;height:auto;overflow:visible}
+.j-dots circle{fill:rgba(255,255,255,.09)}
+.j-track{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
+.j-path{fill:none;stroke:url(#jgrad);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1) .5s;filter:drop-shadow(0 0 6px rgba(227,199,126,.5))}
+.journey.in .j-path{stroke-dashoffset:0}
+.j-core{fill:#E3C77E}
+.j-ring{fill:none;stroke:#E3C77E;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:jring 2.4s ease-out infinite}
+.j-node-b .j-ring{animation-delay:1.2s}
+@keyframes jring{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.j-halo{opacity:.9}
+.j-plane{opacity:0;transition:opacity .4s}
+.journey.in .j-plane{opacity:1}
+.j-plane-bg{fill:#fff;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.j-plane path{fill:#1B3F3A}
+.j-mid{position:absolute;top:22px;left:50%;translate:-50% 0;white-space:nowrap;font-size:13.5px;font-weight:600;color:#E3C77E;background:rgba(255,255,255,.06);border:1px solid rgba(227,199,126,.35);padding:6px 16px;border-radius:999px;backdrop-filter:blur(4px);opacity:0;transform:translateY(-8px);transition:.7s ease 1.6s}
+.journey.in .j-mid{opacity:1;transform:none}
+.j-card{position:absolute;bottom:26px;width:min(300px,34%);display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.j-a{inset-inline-start:28px}.j-b{inset-inline-end:28px}
+.journey.in .j-a{opacity:1;transform:none;transition-delay:.3s}
+.journey.in .j-b{opacity:1;transform:none;transition-delay:2.8s}
+.j-card .j-tag{align-self:flex-start;font-size:11.5px;font-weight:700;color:#1B3F3A;background:#E3C77E;padding:2px 10px;border-radius:999px;margin-bottom:4px}
+.j-card b{font-size:24px;line-height:1.2}
+.j-card span:not(.j-tag){font-size:14px;color:rgba(255,255,255,.8)}
+.j-card small{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.6}
+.j-pin{display:none}
+html.dark .journey{box-shadow:none;border:1px solid var(--line)}
+@media (max-width:820px){
+  .journey{padding:20px 16px 16px}
+  .j-svg{aspect-ratio:1000/360}
+  .j-card{position:relative;inset:auto;width:auto;bottom:auto;margin-top:10px;opacity:1;transform:none}
+  .j-mid{position:relative;top:auto;left:auto;translate:none;display:block;text-align:center;white-space:normal;margin-bottom:6px;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.j-path{stroke-dashoffset:0;transition:none}.j-ring{animation:none}.j-card,.j-mid,.j-plane{opacity:1;transform:none;transition:none}}
+.journey{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.j-svg{grid-column:1/-1;aspect-ratio:1000/290}
+.j-card{position:relative;inset:auto;bottom:auto;width:min(330px,100%);margin-top:-6px}
+.j-a{justify-self:start}.j-b{justify-self:end}
+.j-card::before{content:"";position:absolute;top:-26px;inset-inline-start:50%;width:2px;height:24px;background:linear-gradient(transparent,rgba(227,199,126,.7))}
+@media (max-width:820px){.journey{grid-template-columns:1fr}.j-card{justify-self:stretch;width:auto}.j-card::before{display:none}}
+
+/* ======================================================================= v5: skills cards */
+.skgrid{display:grid;gap:14px;margin-top:6px}
+.sk-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.sk-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:linear-gradient(var(--gold),var(--gold2));transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.8,.2,1) .2s}
+.sk-card.in::before{transform:none}
+.sk-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.js .sk-card.rv{transition-delay:calc(var(--g) * 120ms)}
+.sk-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sk-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--deep);color:var(--gold2);flex:none;transition:transform .4s}
+.sk-card:hover .sk-ic{transform:rotate(-8deg) scale(1.06)}
+.sk-ic svg{width:22px;height:22px}
+.sk-head h4{font-size:17px;color:var(--deep);flex:1}
+.sk-n{font:600 13px 'IBM Plex Sans',sans-serif;color:var(--soft);background:var(--pale);border-radius:999px;padding:2px 10px}
+.sk-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk-list li{font-size:14px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:6px 13px;border-radius:999px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.sk-list li:hover{background:var(--deep);color:#fff;border-color:var(--deep);transform:translateY(-2px)}
+.js .sk-card .sk-list li{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,background .25s,color .25s,border-color .25s;transition-delay:calc(var(--g) * 120ms + var(--i) * 50ms + .2s)}
+.js .sk-card.in .sk-list li{opacity:1;transform:none}
+.sk-card.in .sk-list li:hover{transform:translateY(-2px);transition-delay:0s}
+html.dark .sk-head h4{color:#F1F5F2}html.dark .sk-list li{color:var(--ink)}html.dark .sk-ic{background:var(--gold);color:var(--deep)}
+@media (prefers-reduced-motion:reduce){.js .sk-card .sk-list li{opacity:1;transform:none}}
+.journey .j-card{translate:none!important;inset:auto!important}
+.j-svg{aspect-ratio:1000/270}
+.j-card::before{display:none}
+@media (max-width:820px){.j-mid{order:-1;margin-bottom:0}.j-svg{aspect-ratio:1000/330}.j-card{margin-top:8px}}
