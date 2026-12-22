@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olfat-alkahli.github.io/sitemap.xml
