@@ -459,3 +459,12 @@
     }, true);
   }
 })();
+
+// hide the floating WhatsApp button while the hero is on screen (mobile CSS only)
+(function () {
+  var wa = document.querySelector('.wa-float');
+  if (!wa || !document.querySelector('.hero')) return;
+  function sync() { wa.classList.toggle('is-top', window.scrollY < 240); }
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
