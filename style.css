@@ -891,3 +891,8 @@ html.dark .link-arrow{color:var(--gold2)}
 /* photo in place of the initials */
 .mark,.loader-mark{padding:2px;overflow:hidden}
 .mark img,.loader-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+
+/* the contact section keeps its dark surface in both themes (its text is white) */
+.sec.contact{background:linear-gradient(160deg,rgba(27,63,58,.96),rgba(19,48,43,.98))}
+html.dark .sec.contact{background:linear-gradient(160deg,rgba(27,63,58,.45),rgba(6,19,17,.2))}
+html:not(.dark) .stats,html:not(.dark) .orgs{background:rgba(27,63,58,.96)}
